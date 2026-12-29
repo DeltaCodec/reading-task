@@ -2,85 +2,81 @@
 <title>Report review</title>
 <meta name="claude:search" content="A calm one-at-a-time labelling flow for a research study. A volunteer reads a short report from an automated software-testing tool and answers three questions about what it says, moving report by report with a progress bar and keyboard shortcuts, then submits the answers. No technical background needed; work alone, no AI.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700&display=swap" rel="stylesheet">
 <style>
 :root{
- --band:#fffdf6; --bg:#f6ede0; --surface:#ffffff; --surface2:#f8f4ec; --ink:#17283e; --mut:#5b6472; --line:#e7e0d1;
- --field:#d2dae6; --accent:#1575e0; --accent-ink:#ffffff; --warn:#cf2a2a; --ring:#9cc2f3;
- --ui:"Public Sans",system-ui,sans-serif; --serif:"Source Serif 4",Georgia,serif;
+ --bg:#f4f3ef; --surface:#ffffff; --surface2:#f6f5f1; --ink:#1c1c1a; --mut:#5c5c58; --line:#e4e2db;
+ --field:#d6d4cc; --accent:#0f7d6b; --accent-ink:#ffffff; --warn:#bb3b2b; --ring:#8fcabf;
+ --ui:"Public Sans",system-ui,sans-serif; --display:"Fraunces",Georgia,serif;
 }
 :root[data-theme="dark"]{
- --band:#14161b; --bg:#101216; --surface:#191c22; --surface2:#20242c; --ink:#e9ecf2; --mut:#9aa3b2; --line:#2a2f3a;
- --field:#39414f; --accent:#5aa0ff; --accent-ink:#0b1020; --warn:#ff6b6b; --ring:#2f4a7a; color-scheme:dark;}
+ --bg:#15161a; --surface:#1c1e24; --surface2:#23252c; --ink:#edecea; --mut:#9a9a94; --line:#2d2f36;
+ --field:#3a3d45; --accent:#39c9ad; --accent-ink:#06120f; --warn:#ff6b6b; --ring:#2a5a50; color-scheme:dark;}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ui);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input{-webkit-user-select:text;user-select:text}
 a{color:var(--accent)}
-.prog{position:fixed;top:0;left:0;right:0;height:3px;background:transparent;z-index:20}
-.prog>i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
-header{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:12px;padding:12px 20px;background:color-mix(in srgb,var(--band) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:15}
-header .n{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.topbar{position:fixed;top:0;left:0;right:0;height:4px;background:var(--accent);z-index:25}
+.prog{position:fixed;top:0;left:0;right:0;height:4px;background:transparent;z-index:26}
+.prog>i{display:block;height:100%;background:color-mix(in srgb,var(--accent) 55%,#000 0);width:0;transition:width .25s;opacity:.0}
+header{position:fixed;top:4px;left:0;right:0;display:flex;align-items:center;gap:12px;padding:12px 20px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:15}
+header .n{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums;font-weight:500}
 header .sp{flex:1}
-.hbtn{font:inherit;font-size:13px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:7px 12px;cursor:pointer}
+.hbtn{font:inherit;font-size:13px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer}
 .hbtn.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent;font-weight:600}
 main{max-width:680px;margin:0 auto;padding:0 20px 120px}
-.band{width:100vw;margin-left:calc(50% - 50vw);background:var(--band);border-bottom:1px solid var(--line);
- background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:46px 46px}
-.mast{max-width:680px;margin:0 auto;padding:48px 20px 42px;position:relative}
-.brand{display:flex;align-items:center;gap:9px;font-family:var(--serif);font-weight:600;font-size:16px;letter-spacing:.01em;color:var(--ink);margin-bottom:20px}
-.brand .dot{width:15px;height:15px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent)}
-.mast h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.08;margin:0 0 12px;color:var(--ink);letter-spacing:-.01em;text-wrap:balance}
-.mast .sub{color:var(--mut);font-size:16px;margin:0;max-width:34ch}
-.pix{position:absolute;top:48px;right:20px;display:grid;grid-template-columns:repeat(3,26px);grid-auto-rows:26px;gap:5px}
-.pix i{display:block;border-radius:3px;background:transparent}
-.intro{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:26px 28px;margin:20px 0}
+.mast{padding:64px 0 28px;border-bottom:1px solid var(--line)}
+.kicker{font-size:12px;letter-spacing:.15em;text-transform:uppercase;font-weight:700;color:var(--accent);margin-bottom:18px}
+.mast h1{font-family:var(--display);font-optical-sizing:auto;font-weight:600;font-size:46px;line-height:1.02;margin:0 0 14px;color:var(--ink);letter-spacing:-.015em;text-wrap:balance}
+.mast .sub{color:var(--mut);font-size:16.5px;margin:0;max-width:42ch}
+.intro{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:26px 28px;margin:22px 0}
 .intro p{color:var(--mut);font-size:15.5px;margin:0 0 12px}
 .intro p.warn{color:var(--warn);font-weight:700;margin:18px 0 8px}
 .rules{display:grid;gap:9px;margin:14px 0 0;padding:0;list-style:none}
-.rules li{font-size:14.5px;color:var(--mut);padding-left:22px;position:relative}
-.rules li:before{content:"";position:absolute;left:2px;top:8px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.rules li{font-size:14.5px;color:var(--mut);padding-left:24px;position:relative}
+.rules li:before{content:"";position:absolute;left:3px;top:9px;width:9px;height:2px;background:var(--accent)}
 details{margin-top:18px;font-size:14.5px}details summary{cursor:pointer;font-weight:600;color:var(--accent)}
 details p{color:var(--mut);margin:10px 0}
 details table{border-collapse:collapse;margin:10px 0;font-size:13.5px}details td{border:1px solid var(--line);padding:6px 10px;vertical-align:top}
 details .ex{color:var(--mut)}
-.notice{display:flex;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:13px 16px;margin:0 0 20px;font-size:14px;color:var(--accent)}
+.notice{display:flex;align-items:center;gap:10px;background:color-mix(in srgb,var(--accent) 7%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 24%,var(--line));border-radius:12px;padding:13px 16px;margin:0 0 22px;font-size:14px;color:var(--accent);font-weight:500}
 .notice .ck{width:18px;height:18px;flex:none;color:var(--accent)}
-.att{display:flex;gap:11px;align-items:flex-start;font-size:14px;cursor:pointer;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:13px 15px;color:var(--ink)}.att input{margin-top:3px;width:17px;height:17px;flex:none;accent-color:var(--accent)}
-.start{margin-top:18px;display:flex;gap:12px;align-items:center}
+.att{display:flex;gap:11px;align-items:flex-start;font-size:14px;cursor:pointer;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:13px 15px;color:var(--ink)}.att input{margin-top:3px;width:17px;height:17px;flex:none;accent-color:var(--accent)}
+.start{margin-top:18px;display:flex;gap:14px;align-items:center}
 .hint{font-size:12.5px;color:var(--mut)}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:26px 28px;margin-top:78px}
-.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:700}
-.about{font-family:var(--serif);font-size:22px;line-height:1.3;margin:7px 0 18px;color:var(--ink);text-wrap:balance}
-.report{font-family:var(--serif);font-size:16px;line-height:1.65;white-space:pre-wrap;background:var(--surface2);border:1px solid var(--line);border-radius:9px;padding:17px 19px;max-height:46vh;overflow:auto;color:var(--ink)}
-.q{margin-top:22px}
-.q .ql{font-size:15px;font-weight:700;margin-bottom:10px;display:flex;gap:8px;align-items:baseline;color:var(--ink)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:28px 30px;margin-top:84px}
+.eyebrow{font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.about{font-family:var(--display);font-optical-sizing:auto;font-size:25px;line-height:1.22;margin:8px 0 20px;color:var(--ink);letter-spacing:-.01em;text-wrap:balance}
+.report{font-family:var(--ui);font-size:15px;line-height:1.7;white-space:pre-wrap;background:var(--surface2);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:4px 10px 10px 4px;padding:18px 20px;max-height:46vh;overflow:auto;color:var(--ink)}
+.q{margin-top:24px}
+.q .ql{font-size:15px;font-weight:700;margin-bottom:11px;display:flex;gap:8px;align-items:baseline;color:var(--ink)}
 .q .ql .k{font-size:11px;color:var(--mut);font-weight:500}
 .opts{display:flex;flex-wrap:wrap;gap:9px}
-.opt{flex:1 1 auto;min-width:fit-content;text-align:center;border:1.5px solid var(--field);background:var(--surface);color:var(--ink);border-radius:9px;padding:12px 15px;font:inherit;font-size:14.5px;cursor:pointer;transition:.12s}
+.opt{flex:1 1 auto;min-width:fit-content;text-align:center;border:1.5px solid var(--field);background:var(--surface);color:var(--ink);border-radius:10px;padding:12px 15px;font:inherit;font-size:14.5px;cursor:pointer;transition:.12s}
 .opt:hover{border-color:var(--accent)}
 .opt[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:transparent;font-weight:600}
 .opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.nav{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:12px 20px;background:color-mix(in srgb,var(--band) 92%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);z-index:15}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:12px 20px;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);z-index:15}
 .nav .sp{flex:1}
-.nav button{font:inherit;font-size:14px;border-radius:8px;padding:9px 17px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.nav button{font:inherit;font-size:14px;border-radius:9px;padding:9px 18px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
 .nav button.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent;font-weight:600}
 .nav button:disabled{opacity:.4;cursor:default}
 .done-pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--accent);font-weight:600}
-dialog{border:0;border-radius:14px;max-width:520px;width:92%;padding:0;background:var(--surface);color:var(--ink);box-shadow:0 20px 60px rgba(10,20,40,.28)}
-dialog::backdrop{background:rgba(20,25,35,.45)}
-dialog .dh{padding:20px 22px 4px;font-family:var(--serif);font-weight:600;font-size:20px;color:var(--ink)}
-dialog .db{padding:6px 22px 18px;font-size:14.5px;color:var(--mut)}
-dialog .df{padding:0 22px 20px;display:flex;gap:10px;justify-content:flex-end}
-dialog .df button{font:inherit;font-size:14px;border-radius:8px;padding:9px 16px;cursor:pointer}
+dialog{border:0;border-radius:16px;max-width:520px;width:92%;padding:0;background:var(--surface);color:var(--ink);box-shadow:0 24px 60px rgba(20,25,20,.26)}
+dialog::backdrop{background:rgba(20,22,18,.45)}
+dialog .dh{padding:22px 24px 4px;font-family:var(--display);font-weight:600;font-size:22px;color:var(--ink)}
+dialog .db{padding:6px 24px 18px;font-size:14.5px;color:var(--mut)}
+dialog .df{padding:0 24px 22px;display:flex;gap:10px;justify-content:flex-end}
+dialog .df button{font:inherit;font-size:14px;border-radius:9px;padding:9px 17px;cursor:pointer}
 .pri{background:var(--accent);color:var(--accent-ink);border:0;font-weight:600}.sec{background:var(--surface2);border:1px solid var(--line);color:var(--ink)}
-#toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:var(--ink);color:var(--band);font-family:var(--ui);font-size:13px;padding:9px 14px;border-radius:9px;z-index:70;opacity:0;pointer-events:none;transition:.2s}
+#toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-family:var(--ui);font-size:13px;padding:9px 14px;border-radius:9px;z-index:70;opacity:0;pointer-events:none;transition:.2s}
 #toast.on{opacity:1}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-@media (max-width:560px){.pix{display:none}.mast h1{font-size:32px}}
+@media (max-width:560px){.mast h1{font-size:34px}.mast{padding-top:52px}}
 @media (max-width:480px){.opt{flex:1 1 100%}}
 </style></head><body>
-<div class="prog"><i id="pf"></i></div>
+<div class="topbar"></div><div class="prog"><i id="pf"></i></div>
 <header id="hdr" style="display:none"><span class="n" id="hn"></span><span class="sp"></span>
  <button class="hbtn" id="themeBtn" title="Toggle theme">◐</button>
  <button class="hbtn primary" id="finishBtn">Finish &rarr;</button></header>
@@ -109,12 +105,11 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 function prog(){document.getElementById("pf").style.width=(100*count()/REPORTS.length)+"%"}
 function intro(){
  nav.style.display="none";document.getElementById("hdr").style.display="none";document.getElementById("hn").textContent="";
- main.innerHTML=`<div class="band"><div class="mast">
-   <div class="brand"><span class="dot"></span>Reading Study</div>
+ main.innerHTML=`<div class="mast">
+   <div class="kicker">Independent reading study</div>
    <h1>What does the report say?</h1>
-   <p class="sub">A short reading task — three quick questions per report.</p>
-   <div class="pix" aria-hidden="true"><i style="background:#bcd8fb"></i><i></i><i style="background:#1575e0"></i><i></i><i style="background:#8fc0f5"></i><i style="background:#dcebfd"></i><i style="background:#dcebfd"></i><i style="background:#1575e0"></i><i></i></div>
-  </div></div>
+   <p class="sub">Three quick questions per report — about an hour. No technical background needed.</p>
+  </div>
   <div class="intro">
    <p>You'll read ${REPORTS.length} short reports from an automated software-testing tool. For each, answer three quick questions about <b>what the report says</b> — no technical background needed. About an hour; your answers save in this browser as you go.</p>
    <p class="warn">Do not use any AI to answer this task.</p>
